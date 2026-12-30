@@ -2,16 +2,14 @@ import { MessageCircle, Phone } from 'lucide-react';
 import { ContactEnquiryForm } from '../components/ContactEnquiryForm';
 import { MapCard } from '../components/MapCard';
 import { PageHeader } from '../components/PageHeader';
-import {
-  getFullAddress,
-  PHARMACY_INFO,
-  SITE_MEDIA,
-  STORE_CONTACT,
-} from '../config/pharmacy';
+import { SITE_MEDIA } from '../config/pharmacy';
+import { useAdminStore } from '../context/AdminStoreContext';
+import { formatAddressString } from '../admin/utils';
 import { buildWhatsAppUrl } from '../utils/format';
 
 export function ContactPage() {
-  const fullAddress = getFullAddress();
+  const { pharmacy: PHARMACY_INFO, contact: STORE_CONTACT } = useAdminStore();
+  const fullAddress = formatAddressString(PHARMACY_INFO);
   const whatsappHref = buildWhatsAppUrl(
     STORE_CONTACT.whatsappNumber,
     STORE_CONTACT.whatsappMessage

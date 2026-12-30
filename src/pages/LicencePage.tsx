@@ -13,15 +13,18 @@ import { BotanicalWatermark } from '../components/BotanicalWatermark';
 import { PageHeader } from '../components/PageHeader';
 import {
   COMPLIANCE_CHECKLIST,
-  getFullAddress,
-  PHARMACIST_PROFILE,
-  PHARMACY_INFO,
   SITE_MEDIA,
-  STORE_CONTACT,
 } from '../config/pharmacy';
+import { useAdminStore } from '../context/AdminStoreContext';
+import { formatAddressString } from '../admin/utils';
 
 export function LicencePage() {
-  const fullAddress = getFullAddress();
+  const {
+    pharmacy: PHARMACY_INFO,
+    primaryPharmacist: PHARMACIST_PROFILE,
+    contact: STORE_CONTACT,
+  } = useAdminStore();
+  const fullAddress = formatAddressString(PHARMACY_INFO);
 
   return (
     <div className="page-enter">

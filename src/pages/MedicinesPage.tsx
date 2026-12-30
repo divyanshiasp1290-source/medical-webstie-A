@@ -7,19 +7,19 @@ import {
   filterMedicines,
   getCategories,
   getLatestStockUpdateDate,
-  getMedicines,
 } from '../services/medicineService';
+import { useAdminStore } from '../context/AdminStoreContext';
 import type { MedicineCategory } from '../types';
 import { formatReadableDate } from '../utils/format';
 
 type CategoryFilter = MedicineCategory | 'All';
 
 export function MedicinesPage() {
+  const { medicines: allMedicines } = useAdminStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('All');
   const [inStockOnly, setInStockOnly] = useState(false);
 
-  const allMedicines = useMemo(() => getMedicines(), []);
   const categories = useMemo<CategoryFilter[]>(
     () => ['All', ...getCategories()],
     []

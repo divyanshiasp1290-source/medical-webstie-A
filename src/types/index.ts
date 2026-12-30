@@ -23,6 +23,9 @@ export interface Medicine {
   imageAlt: string;
   featured?: boolean;
   requiresPrescription?: boolean;
+  description?: string;
+  availableQuantity?: number;
+  minStockLevel?: number;
 }
 
 export interface DrugLicence {
@@ -59,6 +62,7 @@ export interface PharmacyInfo {
     state: string;
     pincode: string;
   };
+  logoUrl?: string;
   isDemoData: boolean;
 }
 
@@ -71,6 +75,8 @@ export interface PharmacistProfile {
   registrationNumber: string;
   languages: string[];
   counterHours: string;
+  phone?: string;
+  email?: string;
   photoUrl: string;
   photoAlt: string;
   isDemoData: boolean;

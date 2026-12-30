@@ -1,8 +1,9 @@
 import { ExternalLink, MapPin } from 'lucide-react';
-import { PHARMACY_INFO, STORE_CONTACT } from '../config/pharmacy';
+import { useAdminStore } from '../context/AdminStoreContext';
 
 export function MapCard() {
-  const { premisesAddress } = PHARMACY_INFO;
+  const { pharmacy, contact } = useAdminStore();
+  const { premisesAddress } = pharmacy;
 
   return (
     <div
@@ -14,13 +15,13 @@ export function MapCard() {
         <span className="map-pin-circle" aria-hidden="true">
           <MapPin size={22} />
         </span>
-        <h3 className="map-card-title">{PHARMACY_INFO.name}</h3>
+        <h3 className="map-card-title">{pharmacy.name}</h3>
         <p className="map-card-address">
           {premisesAddress.line1}, {premisesAddress.city}, {premisesAddress.state}{' '}
           {premisesAddress.pincode}
         </p>
         <a
-          href={STORE_CONTACT.mapsUrl}
+          href={contact.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-secondary btn-sm"
@@ -28,7 +29,7 @@ export function MapCard() {
           Open in Google Maps
           <ExternalLink size={14} aria-hidden="true" />
         </a>
-        <span className="map-card-note">{STORE_CONTACT.mapsLabel}</span>
+        <span className="map-card-note">{contact.mapsLabel}</span>
       </div>
     </div>
   );

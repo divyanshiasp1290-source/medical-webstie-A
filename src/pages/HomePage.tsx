@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Globe, MessageCircle, ShieldCheck } from 'lucide-react';
 import { BotanicalWatermark } from '../components/BotanicalWatermark';
 import { MedicineCard } from '../components/MedicineCard';
-import {
-  PHARMACIST_PROFILE,
-  PHARMACY_INFO,
-  SITE_MEDIA,
-  STORE_CONTACT,
-} from '../config/pharmacy';
-import { getFeaturedMedicines } from '../services/medicineService';
+import { SITE_MEDIA } from '../config/pharmacy';
+import { useAdminStore } from '../context/AdminStoreContext';
 import { buildWhatsAppUrl } from '../utils/format';
 
 export function HomePage() {
-  const featuredMedicines = getFeaturedMedicines(4);
+  const { pharmacy, contact, primaryPharmacist, medicines } = useAdminStore();
+  const PHARMACY_INFO = pharmacy;
+  const STORE_CONTACT = contact;
+  const PHARMACIST_PROFILE = primaryPharmacist;
+  const featuredList = medicines.filter((item) => item.featured);
+  const featuredMedicines = (featuredList.length > 0 ? featuredList : medicines).slice(0, 4);
   const whatsappHref = buildWhatsAppUrl(
     STORE_CONTACT.whatsappNumber,
     STORE_CONTACT.whatsappMessage

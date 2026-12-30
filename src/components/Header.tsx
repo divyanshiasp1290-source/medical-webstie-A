@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, PHARMACY_INFO } from '../config/pharmacy';
+import { NAV_ITEMS } from '../config/pharmacy';
+import { useAdminStore } from '../context/AdminStoreContext';
 import { LogoMark } from './LogoMark';
 
 export function Header() {
+  const { pharmacy } = useAdminStore();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { pathname } = useLocation();
@@ -34,10 +36,22 @@ export function Header() {
     <>
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
         <div className="container header-inner">
-          <Link to="/" className="brand-link" aria-label={PHARMACY_INFO.name}>
-            <LogoMark />
+          <Link to="/" className="brand-link" aria-label={pharmacy.name}>
+            {pharmacy.logoUrl ? (
+              <span className="brand-mark" aria-hidden="true">
+                <img
+                  src={pharmacy.logoUrl}
+                  alt=""
+                  width={44}
+                  height={44}
+                  style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 12 }}
+                />
+              </span>
+            ) : (
+              <LogoMark />
+            )}
             <span className="brand-text">
-              <span className="brand-name">{PHARMACY_INFO.shortName}</span>
+              <span className="brand-name">{pharmacy.shortName}</span>
               <span className="brand-sub">Medical Store</span>
             </span>
           </Link>

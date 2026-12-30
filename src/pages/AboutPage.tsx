@@ -17,12 +17,11 @@ import { BotanicalWatermark } from '../components/BotanicalWatermark';
 import { PageHeader } from '../components/PageHeader';
 import {
   COUNTER_STEPS,
-  PHARMACIST_PROFILE,
-  PHARMACY_INFO,
   PHARMACY_PILLARS,
   PHARMACY_SERVICES,
   SITE_MEDIA,
 } from '../config/pharmacy';
+import { useAdminStore } from '../context/AdminStoreContext';
 
 const PILLAR_ICONS = [
   PackageCheck,
@@ -43,6 +42,7 @@ const SERVICE_ICONS = [
 ];
 
 export function AboutPage() {
+  const { pharmacy: PHARMACY_INFO, primaryPharmacist: PHARMACIST_PROFILE } = useAdminStore();
   return (
     <div className="page-enter">
       <PageHeader
